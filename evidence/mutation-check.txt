@@ -1,0 +1,14 @@
+# Mutation check (one bug at a time, tests rerun, code restored)
+M1 need > 40 changed to >= 40 (survived before review):  
+Tests  1 failed | 38 passed (39)
+M2 round1 removed from need (survived before review):    
+Tests  1 failed | 38 passed (39)
+M3 admission >= 30 changed to > 30:                      
+Tests  2 failed | 37 passed (39)
+M4 final < 20 changed to <= 20:                          
+Tests  2 failed | 37 passed (39)
+M5 letter rounding up (Math.round on total):             
+Tests  4 failed | 35 passed (39)
+M6 range check removed in validation:                    
+Tests  5 failed | 34 passed (39)
+restored:                                                Tests  39 passed (39)

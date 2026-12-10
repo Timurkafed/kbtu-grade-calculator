@@ -1,0 +1,256 @@
+
+ RUN  v3.2.7 /home/claude/a06
+
+ ❯ tests/review.test.js (10 tests | 5 failed) 71ms
+   ✓ F2: need-mode boundaries (kill the surviving mutants) > needs exactly 40 -> still possible 1ms
+   ✓ F2: need-mode boundaries (kill the surviving mutants) > decimal need is rounded to one decimal 0ms
+   ✓ F2: need-mode boundaries (kill the surviving mutants) > not admitted is checked in need mode too; impossible case reports the best letter 0ms
+   × F3: empty or unknown target is an error, not a silent "D" > empty target with an empty final asks for a target 9ms
+     → expected 'You need at least 20 / 40 on the fina…' to be 'ERRORS: Target grade is required.' // Object.is equality
+   ✓ F3: empty or unknown target is an error, not a silent "D" > unknown target is rejected 1ms
+   × F4: negative numbers are an out-of-range error > -1 says "from 0 to 30" 1ms
+     → expected 'ERRORS: Attestation 1 must be a numbe…' to be 'ERRORS: Attestation 1 must be from 0 …' // Object.is equality
+   × F1, F5, F7: UI failure handling and page hardening > F1: if the calculation throws, the old result is replaced by an error message 29ms
+     → expected 'result info' to be 'result bad' // Object.is equality
+   × F1, F5, F7: UI failure handling and page hardening > F5: the button is disabled in HTML and enabled by the script; there is a <noscript> note 14ms
+     → expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to match /<button[^>]*disabled/
+   × F1, F5, F7: UI failure handling and page hardening > F7: CSP blocks form posting, <base> changes and plugins 8ms
+     → expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to match /form-action 'none'/
+   ✓ F1, F5, F7: UI failure handling and page hardening > F7: no HTML sinks anywhere in src/ 7ms
+ ✓ tests/ui.test.js (14 tests) 102ms
+ ✓ tests/core.test.js (15 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/review.test.js > F3: empty or unknown target is an error, not a silent "D" > empty target with an empty final asks for a target
+AssertionError: expected 'You need at least 20 / 40 on the fina…' to be 'ERRORS: Target grade is required.' // Object.is equality
+
+Expected: [32m"[7mERRORS: Target grade is required[27m."[39m
+Received: [31m"[7mYou need at least 20 / 40 on the final for D[27m."[39m
+
+ ❯ tests/review.test.js:34:68
+     32| describe('F3: empty or unknown target is an error, not a silent "D"', …
+     33|   it('empty target with an empty final asks for a target', () => {
+     34|     expect(out({ att1: '25', att2: '25', final: '', target: '' })).toB…
+       |                                                                    ^
+     35|   });
+     36|   it('unknown target is rejected', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/review.test.js > F4: negative numbers are an out-of-range error > -1 says "from 0 to 30"
+AssertionError: expected 'ERRORS: Attestation 1 must be a numbe…' to be 'ERRORS: Attestation 1 must be from 0 …' // Object.is equality
+
+Expected: [32m"ERRORS: Attestation 1 must be [7mfrom 0 to 30[27m."[39m
+Received: [31m"ERRORS: Attestation 1 must be [7ma number like 25 or 25.5[27m."[39m
+
+ ❯ tests/review.test.js:43:71
+     41| describe('F4: negative numbers are an out-of-range error', () => {
+     42|   it('-1 says "from 0 to 30"', () => {
+     43|     expect(out({ att1: '-1', att2: '25', final: '30', target: 'B' })).…
+       |                                                                       ^
+     44|   });
+     45| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F1: if the calculation throws, the old result is replaced by an error message
+AssertionError: expected 'result info' to be 'result bad' // Object.is equality
+
+Expected: [32m"result [7mbad[27m"[39m
+Received: [31m"result [7minfo[27m"[39m
+
+ ❯ tests/review.test.js:56:35
+     54|     $('final').value = '';
+     55|     runForm(document, () => { throw new Error('broken rules'); });
+     56|     expect($('result').className).toBe('result bad');
+       |                                   ^
+     57|     expect($('result').textContent).toBe('Something went wrong. Please…
+     58|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F5: the button is disabled in HTML and enabled by the script; there is a <noscript> note
+AssertionError: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to match /<button[^>]*disabled/
+
+[32m- Expected:[39m 
+/<button[^>]*disabled/
+
+[31m+ Received:[39m 
+"<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+  <meta charset=\"UTF-8\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'\">
+  <title>KBTU Grade Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; background: #f4f5f7; }
+    main { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { margin: 0 0 16px; color: #333; font-size: .9rem; }
+    form, .result { background: #fff; border: 1px solid #d0d3d9; border-radius: 10px; padding: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: .9rem; font-weight: bold; margin-top: 10px; }
+    input, select { display: block; width: 100%; margin-top: 4px; padding: 9px 10px; font-size: 1rem; color: #000;
+      border: 1px solid #9aa0aa; border-radius: 6px; background: #fff; }
+    input[aria-invalid=\"true\"] { border-color: #b00020; }
+    .hint { font-weight: normal; color: #444; font-size: .8rem; }
+    .err { color: #b00020; font-size: .8rem; min-height: 1em; margin-top: 3px; }
+    button { width: 100%; margin-top: 16px; padding: 11px; font-size: 1rem; font-weight: bold; color: #fff;
+      background: #1f3f8f; border: 0; border-radius: 6px; cursor: pointer; }
+    .result { margin-top: 14px; font-size: 1.05rem; font-weight: bold; min-height: 54px; }
+    .result.ok { border-left: 6px solid #1e7d32; }
+    .result.bad { border-left: 6px solid #b00020; }
+    .result.info { border-left: 6px solid #1f3f8f; }
+    footer { margin-top: 14px; font-size: .78rem; color: #333; }
+    @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>KBTU Grade Calculator</h1>
+    <p class=\"sub\">Attestation 1 and 2 (max 30 each) + final exam (max 40). Leave the final empty to see what you need.</p>
+    <form id=\"form\" novalidate>
+      <div class=\"row\">
+        <div>
+          <label for=\"att1\">Attestation 1 <span class=\"hint\">(0-30)</span></label>
+          <input id=\"att1\" name=\"att1\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-att1\" aria-live=\"polite\"></div>
+        </div>
+        <div>
+          <label for=\"att2\">Attestation 2 <span class=\"hint\">(0-30)</span></label>
+          <input id=\"att2\" name=\"att2\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-att2\" aria-live=\"polite\"></div>
+        </div>
+      </div>
+      <div class=\"row\">
+        <div>
+          <label for=\"final\">Final exam <span class=\"hint\">(0-40, optional)</span></label>
+          <input id=\"final\" name=\"final\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-final\" aria-live=\"polite\"></div>
+        </div>
+        <div>
+          <label for=\"target\">Target grade <span class=\"hint\">(if no final yet)</span></label>
+          <select id=\"target\" name=\"target\"></select>
+          <div class=\"err\" id=\"err-target\" aria-live=\"polite\"></div>
+        </div>
+      </div>
+      <button type=\"submit\">Calculate</button>
+    </form>
+    <div id=\"result\" class=\"result\" role=\"status\" aria-live=\"polite\"></div>
+    <footer>Rules: admission needs 30 of 60 in attestations; less than 20 of 40 on the final is F.
+      Scale: A 95, A- 90, B+ 85, B 80, B- 75, C+ 70, C 65, C- 60, D+ 55, D 50. Check your course syllabus.
+      Nothing is saved or sent anywhere.</footer>
+  </main>
+  <script type=\"module\" src=\"src/main.js\"></script>
+</body>
+</html>
+"
+
+ ❯ tests/review.test.js:60:18
+     58|   });
+     59|   it('F5: the button is disabled in HTML and enabled by the script; th…
+     60|     expect(html).toMatch(/<button[^>]*disabled/);
+       |                  ^
+     61|     expect(html).toMatch(/<noscript>/);
+     62|     expect(document.querySelector('button').disabled).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F7: CSP blocks form posting, <base> changes and plugins
+AssertionError: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' to match /form-action 'none'/
+
+[32m- Expected:[39m 
+/form-action 'none'/
+
+[31m+ Received:[39m 
+"<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+  <meta charset=\"UTF-8\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'\">
+  <title>KBTU Grade Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; background: #f4f5f7; }
+    main { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { margin: 0 0 16px; color: #333; font-size: .9rem; }
+    form, .result { background: #fff; border: 1px solid #d0d3d9; border-radius: 10px; padding: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: .9rem; font-weight: bold; margin-top: 10px; }
+    input, select { display: block; width: 100%; margin-top: 4px; padding: 9px 10px; font-size: 1rem; color: #000;
+      border: 1px solid #9aa0aa; border-radius: 6px; background: #fff; }
+    input[aria-invalid=\"true\"] { border-color: #b00020; }
+    .hint { font-weight: normal; color: #444; font-size: .8rem; }
+    .err { color: #b00020; font-size: .8rem; min-height: 1em; margin-top: 3px; }
+    button { width: 100%; margin-top: 16px; padding: 11px; font-size: 1rem; font-weight: bold; color: #fff;
+      background: #1f3f8f; border: 0; border-radius: 6px; cursor: pointer; }
+    .result { margin-top: 14px; font-size: 1.05rem; font-weight: bold; min-height: 54px; }
+    .result.ok { border-left: 6px solid #1e7d32; }
+    .result.bad { border-left: 6px solid #b00020; }
+    .result.info { border-left: 6px solid #1f3f8f; }
+    footer { margin-top: 14px; font-size: .78rem; color: #333; }
+    @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>KBTU Grade Calculator</h1>
+    <p class=\"sub\">Attestation 1 and 2 (max 30 each) + final exam (max 40). Leave the final empty to see what you need.</p>
+    <form id=\"form\" novalidate>
+      <div class=\"row\">
+        <div>
+          <label for=\"att1\">Attestation 1 <span class=\"hint\">(0-30)</span></label>
+          <input id=\"att1\" name=\"att1\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-att1\" aria-live=\"polite\"></div>
+        </div>
+        <div>
+          <label for=\"att2\">Attestation 2 <span class=\"hint\">(0-30)</span></label>
+          <input id=\"att2\" name=\"att2\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-att2\" aria-live=\"polite\"></div>
+        </div>
+      </div>
+      <div class=\"row\">
+        <div>
+          <label for=\"final\">Final exam <span class=\"hint\">(0-40, optional)</span></label>
+          <input id=\"final\" name=\"final\" inputmode=\"decimal\" autocomplete=\"off\" maxlength=\"5\">
+          <div class=\"err\" id=\"err-final\" aria-live=\"polite\"></div>
+        </div>
+        <div>
+          <label for=\"target\">Target grade <span class=\"hint\">(if no final yet)</span></label>
+          <select id=\"target\" name=\"target\"></select>
+          <div class=\"err\" id=\"err-target\" aria-live=\"polite\"></div>
+        </div>
+      </div>
+      <button type=\"submit\">Calculate</button>
+    </form>
+    <div id=\"result\" class=\"result\" role=\"status\" aria-live=\"polite\"></div>
+    <footer>Rules: admission needs 30 of 60 in attestations; less than 20 of 40 on the final is F.
+      Scale: A 95, A- 90, B+ 85, B 80, B- 75, C+ 70, C 65, C- 60, D+ 55, D 50. Check your course syllabus.
+      Nothing is saved or sent anywhere.</footer>
+  </main>
+  <script type=\"module\" src=\"src/main.js\"></script>
+</body>
+</html>
+"
+
+ ❯ tests/review.test.js:65:18
+     63|   });
+     64|   it('F7: CSP blocks form posting, <base> changes and plugins', () => {
+     65|     expect(html).toMatch(/form-action 'none'/);
+       |                  ^
+     66|     expect(html).toMatch(/base-uri 'none'/);
+     67|     expect(html).toMatch(/object-src 'none'/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 34 passed (39)
+   Start at  23:06:34
+   Duration  1.52s (transform 64ms, setup 0ms, collect 108ms, tests 177ms, environment 686ms, prepare 143ms)
+

@@ -9,6 +9,10 @@ function parseScore(raw, field, required, errors) {
     if (required) errors.push({ field, code: 'REQUIRED' });
     return null;
   }
+  if (/^-\d/.test(text)) {
+    errors.push({ field, code: 'OUT_OF_RANGE' }); // a negative number is a number, but out of range (AI review F4)
+    return null;
+  }
   if (!NUMBER.test(text)) {
     errors.push({ field, code: 'NOT_A_NUMBER' });
     return null;
@@ -30,8 +34,10 @@ export function validate(raw) {
   const att1 = parseScore(raw.att1, 'att1', true, errors);
   const att2 = parseScore(raw.att2, 'att2', true, errors);
   const final = parseScore(raw.final, 'final', false, errors);
-  const target = String(raw.target ?? 'D').trim() || 'D';
-  if (!LETTERS.includes(target)) errors.push({ field: 'target', code: 'UNKNOWN_LETTER' });
+  const target = String(raw.target ?? '').trim();
+  // The target is only used when the final is empty; it must never silently default to a letter (AI review F3).
+  if (target === '' && final === null && !errors.some((e) => e.field === 'final')) errors.push({ field: 'target', code: 'REQUIRED' });
+  else if (target !== '' && !LETTERS.includes(target)) errors.push({ field: 'target', code: 'UNKNOWN_LETTER' });
   if (errors.length) return { ok: false, errors };
   return { ok: true, values: { att1, att2, final, target } };
 }

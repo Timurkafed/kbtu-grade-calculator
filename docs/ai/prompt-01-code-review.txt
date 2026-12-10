@@ -1,0 +1,8 @@
+Review my small web app in /home/claude/a06 (KBTU grade calculator). Read-only: do not change any file. You may run `npx vitest run`.
+
+Files: index.html (page, CSP meta tag), src/rules.js (KBTU rules data), src/validate.js (input validation), src/grade.js (core logic), src/messages.js (text output), src/app.js (DOM), src/main.js (entry), tests/cases.json (common test cases), tests/core.test.js, tests/ui.test.js.
+
+Rules: attestation 1 and 2 are 0-30 each, final 0-40. Admission to the final needs att1+att2 >= 30. Final below 20 means F. Letters: A 95, A- 90, B+ 85, B 80, B- 75, C+ 70, C 65, C- 60, D+ 55, D 50, F below 50. If the final is empty, show the minimum final score needed for the target letter, or say it is impossible.
+
+Review for correctness, security (XSS, input handling), maintainability, testing and failure handling.
+Give 5-8 findings. For each: ID, category, severity, file:line evidence, why it matters, how to reproduce, minimal fix. Say clearly when something is only a guess. Do not make automatic changes.

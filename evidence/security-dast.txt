@@ -1,0 +1,24 @@
+# DAST: safe runtime checks on http://localhost:8770 (my own local page only)
+att1  payload='<script>alert(1)</script>'      stored='<scri'         injected_elements=0 result='Please fix the fields marked in red.'
+att1  payload='"><img src=x onerror=alert(1'   stored='"><im'         injected_elements=0 result='Please fix the fields marked in red.'
+att1  payload='javascript:alert(1)'            stored='javas'         injected_elements=0 result='Please fix the fields marked in red.'
+att1  payload='1e9'                            stored='1e9'           injected_elements=0 result='Please fix the fields marked in red.'
+att1  payload='0x1F'                           stored='0x1F'          injected_elements=0 result='Please fix the fields marked in red.'
+att1  payload='9999999999999999999999999999'   stored='99999'         injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='<script>alert(1)</script>'      stored='<scri'         injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='"><img src=x onerror=alert(1'   stored='"><im'         injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='javascript:alert(1)'            stored='javas'         injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='1e9'                            stored='1e9'           injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='0x1F'                           stored='0x1F'          injected_elements=0 result='Please fix the fields marked in red.'
+att2  payload='9999999999999999999999999999'   stored='99999'         injected_elements=0 result='Please fix the fields marked in red.'
+final payload='<script>alert(1)</script>'      stored='<scri'         injected_elements=0 result='Please fix the fields marked in red.'
+final payload='"><img src=x onerror=alert(1'   stored='"><im'         injected_elements=0 result='Please fix the fields marked in red.'
+final payload='javascript:alert(1)'            stored='javas'         injected_elements=0 result='Please fix the fields marked in red.'
+final payload='1e9'                            stored='1e9'           injected_elements=0 result='Please fix the fields marked in red.'
+final payload='0x1F'                           stored='0x1F'          injected_elements=0 result='Please fix the fields marked in red.'
+final payload='9999999999999999999999999999'   stored='99999'         injected_elements=0 result='Please fix the fields marked in red.'
+tampered <select> value -> 'Please fix the fields marked in red.' | errors: 'Choose a target grade from the list.'
+alert dialogs opened: 0 | console errors: []
+JS disabled: button disabled = True | noscript shown = True
+JS disabled, Enter pressed: URL = http://localhost:8770/index.html
+CSP meta: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'

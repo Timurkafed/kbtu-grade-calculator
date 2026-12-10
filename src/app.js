@@ -2,7 +2,7 @@
 import { validate } from './validate.js';
 import { calculate } from './grade.js';
 import { errorText, resultText } from './messages.js';
-import { LETTERS } from './rules.js';
+import { LETTERS, SCALE } from './rules.js';
 
 const FIELDS = ['att1', 'att2', 'final', 'target'];
 const KIND = { RESULT: 'ok', NEED: 'info', IMPOSSIBLE: 'bad', NOT_ADMITTED: 'bad', FAILED_FINAL: 'bad' };
@@ -21,7 +21,7 @@ function clearErrors(doc) {
 }
 
 /** One full calculation from the current form values. Returns the result object (or null on invalid input). */
-export function runForm(doc) {
+export function runForm(doc, calc = calculate) {
   clearErrors(doc);
   const raw = Object.fromEntries(FIELDS.map((f) => [f, doc.getElementById(f).value]));
   const checked = validate(raw);
@@ -33,9 +33,15 @@ export function runForm(doc) {
     show(doc, 'bad', 'Please fix the fields marked in red.');
     return null;
   }
-  const r = calculate(checked.values);
-  show(doc, KIND[r.status], resultText(r));
-  return r;
+  try {
+    const r = calc(checked.values);
+    show(doc, KIND[r.status] ?? 'bad', resultText(r));
+    return r;
+  } catch {
+    // Never leave an old grade on screen after a failure (AI review F1).
+    show(doc, 'bad', 'Something went wrong. Please check your numbers and try again.');
+    return null;
+  }
 }
 
 export function init(doc) {
@@ -47,6 +53,10 @@ export function init(doc) {
     select.append(o);
   });
   select.value = 'B';
+  // The letter scale in the footer is built from rules.js, not typed twice (AI review F6).
+  doc.getElementById('scale').textContent = SCALE.filter((s) => s.letter !== 'F').map((s) => `${s.letter} ${s.min}`).join(', ');
+  // The button works only when this script runs, so a no-JS submit cannot put grades in the URL (AI review F5).
+  doc.querySelector('#form button').disabled = false;
   doc.getElementById('form').addEventListener('submit', (e) => {
     e.preventDefault();
     runForm(doc);
