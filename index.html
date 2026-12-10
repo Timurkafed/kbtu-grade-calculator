@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>KBTU Grade Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; background: #f4f5f7; }
+    main { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { margin: 0 0 16px; color: #333; font-size: .9rem; }
+    form, .result { background: #fff; border: 1px solid #d0d3d9; border-radius: 10px; padding: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: .9rem; font-weight: bold; margin-top: 10px; }
+    input, select { display: block; width: 100%; margin-top: 4px; padding: 9px 10px; font-size: 1rem; color: #000;
+      border: 1px solid #9aa0aa; border-radius: 6px; background: #fff; }
+    input[aria-invalid="true"] { border-color: #b00020; }
+    .hint { font-weight: normal; color: #444; font-size: .8rem; }
+    .err { color: #b00020; font-size: .8rem; min-height: 1em; margin-top: 3px; }
+    button { width: 100%; margin-top: 16px; padding: 11px; font-size: 1rem; font-weight: bold; color: #fff;
+      background: #1f3f8f; border: 0; border-radius: 6px; cursor: pointer; }
+    .result { margin-top: 14px; font-size: 1.05rem; font-weight: bold; min-height: 54px; }
+    .result.ok { border-left: 6px solid #1e7d32; }
+    .result.bad { border-left: 6px solid #b00020; }
+    .result.info { border-left: 6px solid #1f3f8f; }
+    footer { margin-top: 14px; font-size: .78rem; color: #333; }
+    @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>KBTU Grade Calculator</h1>
+    <p class="sub">Attestation 1 and 2 (max 30 each) + final exam (max 40). Leave the final empty to see what you need.</p>
+    <form id="form" novalidate>
+      <div class="row">
+        <div>
+          <label for="att1">Attestation 1 <span class="hint">(0-30)</span></label>
+          <input id="att1" name="att1" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-att1" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="att2">Attestation 2 <span class="hint">(0-30)</span></label>
+          <input id="att2" name="att2" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-att2" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="final">Final exam <span class="hint">(0-40, optional)</span></label>
+          <input id="final" name="final" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-final" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="target">Target grade <span class="hint">(if no final yet)</span></label>
+          <select id="target" name="target"></select>
+          <div class="err" id="err-target" aria-live="polite"></div>
+        </div>
+      </div>
+      <button type="submit">Calculate</button>
+    </form>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+    <footer>Rules: admission needs 30 of 60 in attestations; less than 20 of 40 on the final is F.
+      Scale: A 95, A- 90, B+ 85, B 80, B- 75, C+ 70, C 65, C- 60, D+ 55, D 50. Check your course syllabus.
+      Nothing is saved or sent anywhere.</footer>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
