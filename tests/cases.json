@@ -1,10 +1,10 @@
 [
   {"id": "TC01", "type": "normal", "input": {"att1": "25", "att2": "25", "final": "35", "target": "B"}, "expected": "Total 85 / 100: B+ (GPA 3.33)."},
   {"id": "TC02", "type": "boundary", "input": {"att1": "15", "att2": "14.5", "final": "40", "target": "B"}, "expected": "Total 69.5 / 100: C (GPA 2.00)."},
-  {"id": "TC03", "type": "boundary", "input": {"att1": "15", "att2": "14.4", "final": "40", "target": "B"}, "expected": "Not admitted to the final: attestations 29.4 / 60, at least 29.5 needed."},
+  {"id": "TC03", "type": "boundary", "input": {"att1": "15", "att2": "14.4", "final": "40", "target": "B"}, "expected": "F (summer term): not admitted to the final, attestations 29.4 / 60, at least 29.5 needed."},
   {"id": "TC04", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "19.5", "target": "B"}, "expected": "Total 79.5 / 100: B- (GPA 2.67)."},
   {"id": "TC05", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "19.4", "target": "B"}, "expected": "FX: the final is below 19.5 / 40, retake the final (total 79.4)."},
-  {"id": "TC06", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "9.4", "target": "B"}, "expected": "F: the final is below 9.5 / 40 (total 69.4)."},
+  {"id": "TC06", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "9.4", "target": "B"}, "expected": "F (summer term): the final is below 9.5 / 40 (total 69.4)."},
   {"id": "TC07", "type": "boundary", "input": {"att1": "30", "att2": "24.9", "final": "40", "target": "B"}, "expected": "Total 94.9 / 100: A- (GPA 3.67)."},
   {"id": "TC08", "type": "need mode", "input": {"att1": "25", "att2": "25", "final": "", "target": "B"}, "expected": "You need at least 30 / 40 on the final for B."},
   {"id": "TC09", "type": "need mode", "input": {"att1": "25", "att2": "25", "final": "", "target": "A"}, "expected": "A is not possible any more. Best possible with 40 / 40: A-."},

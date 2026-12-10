@@ -24,7 +24,7 @@ describe('F2: need-mode boundaries (kill the surviving mutants)', () => {
     expect(out({ att1: '25,1', att2: '25.2', final: '', target: 'B' })).toBe('You need at least 29.7 / 40 on the final for B.');
   });
   it('not admitted is checked in need mode too; impossible case reports the best letter', () => {
-    expect(out({ att1: '15', att2: '14.4', final: '', target: 'B' })).toMatch(/^Not admitted/);
+    expect(out({ att1: '15', att2: '14.4', final: '', target: 'B' })).toMatch(/^F \(summer term\): not admitted/);
     expect(out({ att1: '25', att2: '24.9', final: '', target: 'A-' })).toBe('A- is not possible any more. Best possible with 40 / 40: B+.');
   });
 });

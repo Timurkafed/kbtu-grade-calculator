@@ -17,13 +17,13 @@ export function errorText({ field, code }) {
 export function resultText(r) {
   switch (r.status) {
     case 'NOT_ADMITTED':
-      return `Not admitted to the final: attestations ${r.admission} / ${ATT_MAX}, at least ${ADMISSION_MIN} needed.`;
+      return `F (summer term): not admitted to the final, attestations ${r.admission} / ${ATT_MAX}, at least ${ADMISSION_MIN} needed.`;
     case 'NEED':
       return `You need at least ${r.need} / ${MAX.final} on the final for ${r.target}.`;
     case 'IMPOSSIBLE':
       return `${r.target} is not possible any more. Best possible with ${MAX.final} / ${MAX.final}: ${r.best}.`;
     case 'FAILED_FINAL':
-      return `F: the final is below ${FINAL_F} / ${MAX.final} (total ${r.total}).`;
+      return `F (summer term): the final is below ${FINAL_F} / ${MAX.final} (total ${r.total}).`;
     case 'FX_RETAKE':
       return `FX: the final is below ${FINAL_MIN} / ${MAX.final}, retake the final (total ${r.total}).`;
     case 'RESULT':

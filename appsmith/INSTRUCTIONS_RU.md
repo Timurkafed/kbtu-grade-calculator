@@ -72,10 +72,10 @@ subtitle: "Калькулятор оценки КБТУ, low-code версия. 
 |---|---|---|---|---|---|
 | TC01 | 25 | 25 | 35 | B | Total 85 / 100: B+ (GPA 3.33). |
 | TC02 | 15 | 14.5 | 40 | B | Total 69.5 / 100: C (GPA 2.00). |
-| TC03 | 15 | 14.4 | 40 | B | Not admitted to the final: attestations 29.4 / 60, at least 29.5 needed. |
+| TC03 | 15 | 14.4 | 40 | B | F (summer term): not admitted to the final, attestations 29.4 / 60, at least 29.5 needed. |
 | TC04 | 30 | 30 | 19.5 | B | Total 79.5 / 100: B- (GPA 2.67). |
 | TC05 | 30 | 30 | 19.4 | B | FX: the final is below 19.5 / 40, retake the final (total 79.4). |
-| TC06 | 30 | 30 | 9.4 | B | F: the final is below 9.5 / 40 (total 69.4). |
+| TC06 | 30 | 30 | 9.4 | B | F (summer term): the final is below 9.5 / 40 (total 69.4). |
 | TC07 | 30 | 24.9 | 40 | B | Total 94.9 / 100: A- (GPA 3.67). |
 | TC08 | 25 | 25 |  | B | You need at least 30 / 40 on the final for B. |
 | TC09 | 25 | 25 |  | A | A is not possible any more. Best possible with 40 / 40: A-. |

@@ -15,7 +15,7 @@ export function letterFor(total) {
  *   {status:'NOT_ADMITTED', admission}
  *   {status:'NEED', admission, target, need}            final not entered yet: minimum final score for the target
  *   {status:'IMPOSSIBLE', admission, target, best}      target cannot be reached even with 40 on the final
- *   {status:'FAILED_FINAL', admission, final, total}    final below 9.5 -> F
+ *   {status:'FAILED_FINAL', admission, final, total}    final below 9.5 -> F (the course is retaken in the summer term)
  *   {status:'FX_RETAKE', admission, final, total}       final from 9.5 to below 19.5 -> FX, the final can be retaken
  *   {status:'RESULT', admission, final, total, letter, gpa}
  */
