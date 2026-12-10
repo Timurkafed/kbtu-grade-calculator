@@ -5,7 +5,7 @@ import { errorText, resultText } from './messages.js';
 import { LETTERS, SCALE } from './rules.js';
 
 const FIELDS = ['att1', 'att2', 'final', 'target'];
-const KIND = { RESULT: 'ok', NEED: 'info', IMPOSSIBLE: 'bad', NOT_ADMITTED: 'bad', FAILED_FINAL: 'bad' };
+const KIND = { RESULT: 'ok', NEED: 'info', IMPOSSIBLE: 'bad', NOT_ADMITTED: 'bad', FAILED_FINAL: 'bad', FX_RETAKE: 'bad' };
 
 function show(doc, kind, text) {
   const out = doc.getElementById('result');

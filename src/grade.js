@@ -1,5 +1,5 @@
 // Core grading logic. Pure functions: numbers in, plain result object out. No DOM, no text.
-import { ADMISSION_MIN, FINAL_MIN, MAX, SCALE } from './rules.js';
+import { ADMISSION_MIN, FINAL_F, FINAL_MIN, MAX, SCALE } from './rules.js';
 
 /** Scores have at most one decimal, so round sums to 0.1 (25.1 + 25.2 must be 50.3, not 50.300000000000004). */
 export const round1 = (x) => Math.round(x * 10) / 10;
@@ -15,7 +15,8 @@ export function letterFor(total) {
  *   {status:'NOT_ADMITTED', admission}
  *   {status:'NEED', admission, target, need}            final not entered yet: minimum final score for the target
  *   {status:'IMPOSSIBLE', admission, target, best}      target cannot be reached even with 40 on the final
- *   {status:'FAILED_FINAL', admission, final, total}    final below 20 -> F
+ *   {status:'FAILED_FINAL', admission, final, total}    final below 9.5 -> F
+ *   {status:'FX_RETAKE', admission, final, total}       final from 9.5 to below 19.5 -> FX, the final can be retaken
  *   {status:'RESULT', admission, final, total, letter, gpa}
  */
 export function calculate(v) {
@@ -32,7 +33,8 @@ export function calculate(v) {
   }
 
   const total = round1(admission + v.final);
-  if (v.final < FINAL_MIN) return { status: 'FAILED_FINAL', admission, final: v.final, total };
+  if (v.final < FINAL_F) return { status: 'FAILED_FINAL', admission, final: v.final, total };
+  if (v.final < FINAL_MIN) return { status: 'FX_RETAKE', admission, final: v.final, total };
   const s = letterFor(total);
   return { status: 'RESULT', admission, final: v.final, total, letter: s.letter, gpa: s.gpa };
 }

@@ -1,5 +1,5 @@
 // User-facing output only: result objects and error codes become short English text.
-import { MAX, ADMISSION_MIN, FINAL_MIN } from './rules.js';
+import { MAX, ADMISSION_MIN, FINAL_F, FINAL_MIN } from './rules.js';
 
 const ATT_MAX = MAX.att1 + MAX.att2;
 const TOTAL_MAX = ATT_MAX + MAX.final;
@@ -23,7 +23,9 @@ export function resultText(r) {
     case 'IMPOSSIBLE':
       return `${r.target} is not possible any more. Best possible with ${MAX.final} / ${MAX.final}: ${r.best}.`;
     case 'FAILED_FINAL':
-      return `F: the final is below ${FINAL_MIN} / ${MAX.final} (total ${r.total}).`;
+      return `F: the final is below ${FINAL_F} / ${MAX.final} (total ${r.total}).`;
+    case 'FX_RETAKE':
+      return `FX: the final is below ${FINAL_MIN} / ${MAX.final}, retake the final (total ${r.total}).`;
     case 'RESULT':
       return `Total ${r.total} / ${TOTAL_MAX}: ${r.letter} (GPA ${r.gpa.toFixed(2)}).`;
     default:

@@ -1,14 +1,15 @@
 [
-  {"id": "TC01", "type": "normal",        "input": {"att1": "25", "att2": "25", "final": "35", "target": "B"},  "expected": "Total 85 / 100: B+ (GPA 3.33)."},
-  {"id": "TC02", "type": "boundary",      "input": {"att1": "15", "att2": "15", "final": "40", "target": "B"},  "expected": "Total 70 / 100: C+ (GPA 2.33)."},
-  {"id": "TC03", "type": "boundary",      "input": {"att1": "15", "att2": "14.5", "final": "40", "target": "B"}, "expected": "Not admitted to the final: attestations 29.5 / 60, at least 30 needed."},
-  {"id": "TC04", "type": "boundary",      "input": {"att1": "30", "att2": "30", "final": "20", "target": "B"},  "expected": "Total 80 / 100: B (GPA 3.00)."},
-  {"id": "TC05", "type": "boundary",      "input": {"att1": "30", "att2": "30", "final": "19.5", "target": "B"}, "expected": "F: the final is below 20 / 40 (total 79.5)."},
-  {"id": "TC06", "type": "boundary",      "input": {"att1": "30", "att2": "24.9", "final": "40", "target": "B"}, "expected": "Total 94.9 / 100: A- (GPA 3.67)."},
-  {"id": "TC07", "type": "need mode",     "input": {"att1": "25", "att2": "25", "final": "", "target": "B"},    "expected": "You need at least 30 / 40 on the final for B."},
-  {"id": "TC08", "type": "need mode",     "input": {"att1": "25", "att2": "25", "final": "", "target": "A"},    "expected": "A is not possible any more. Best possible with 40 / 40: A-."},
-  {"id": "TC09", "type": "need mode",     "input": {"att1": "30", "att2": "30", "final": "", "target": "D"},    "expected": "You need at least 20 / 40 on the final for D."},
-  {"id": "TC10", "type": "invalid input", "input": {"att1": "31", "att2": "abc", "final": "", "target": "B"},   "expected": "ERRORS: Attestation 1 must be from 0 to 30. | Attestation 2 must be a number like 25 or 25.5."},
-  {"id": "TC11", "type": "invalid input", "input": {"att1": "", "att2": "20", "final": "41", "target": "B"},     "expected": "ERRORS: Attestation 1 is required. | Final exam must be from 0 to 40."},
-  {"id": "TC12", "type": "decimals",      "input": {"att1": "25,1", "att2": "25.2", "final": "30", "target": "B"}, "expected": "Total 80.3 / 100: B (GPA 3.00)."}
+  {"id": "TC01", "type": "normal", "input": {"att1": "25", "att2": "25", "final": "35", "target": "B"}, "expected": "Total 85 / 100: B+ (GPA 3.33)."},
+  {"id": "TC02", "type": "boundary", "input": {"att1": "15", "att2": "14.5", "final": "40", "target": "B"}, "expected": "Total 69.5 / 100: C (GPA 2.00)."},
+  {"id": "TC03", "type": "boundary", "input": {"att1": "15", "att2": "14.4", "final": "40", "target": "B"}, "expected": "Not admitted to the final: attestations 29.4 / 60, at least 29.5 needed."},
+  {"id": "TC04", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "19.5", "target": "B"}, "expected": "Total 79.5 / 100: B- (GPA 2.67)."},
+  {"id": "TC05", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "19.4", "target": "B"}, "expected": "FX: the final is below 19.5 / 40, retake the final (total 79.4)."},
+  {"id": "TC06", "type": "boundary", "input": {"att1": "30", "att2": "30", "final": "9.4", "target": "B"}, "expected": "F: the final is below 9.5 / 40 (total 69.4)."},
+  {"id": "TC07", "type": "boundary", "input": {"att1": "30", "att2": "24.9", "final": "40", "target": "B"}, "expected": "Total 94.9 / 100: A- (GPA 3.67)."},
+  {"id": "TC08", "type": "need mode", "input": {"att1": "25", "att2": "25", "final": "", "target": "B"}, "expected": "You need at least 30 / 40 on the final for B."},
+  {"id": "TC09", "type": "need mode", "input": {"att1": "25", "att2": "25", "final": "", "target": "A"}, "expected": "A is not possible any more. Best possible with 40 / 40: A-."},
+  {"id": "TC10", "type": "need mode", "input": {"att1": "30", "att2": "30", "final": "", "target": "D"}, "expected": "You need at least 19.5 / 40 on the final for D."},
+  {"id": "TC11", "type": "invalid input", "input": {"att1": "31", "att2": "abc", "final": "", "target": "B"}, "expected": "ERRORS: Attestation 1 must be from 0 to 30. | Attestation 2 must be a number like 25 or 25.5."},
+  {"id": "TC12", "type": "invalid input", "input": {"att1": "", "att2": "20", "final": "41", "target": "B"}, "expected": "ERRORS: Attestation 1 is required. | Final exam must be from 0 to 40."},
+  {"id": "TC13", "type": "decimals", "input": {"att1": "25,1", "att2": "25.2", "final": "30", "target": "B"}, "expected": "Total 80.3 / 100: B (GPA 3.00)."}
 ]

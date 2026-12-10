@@ -5,7 +5,7 @@ subtitle: "Калькулятор оценки КБТУ, low-code версия. 
 
 # Что нужно сделать
 
-Собрать в Appsmith ту же функцию, что уже сделана в коде, прогнать на ней те же 12 тестов и сделать скрины.
+Собрать в Appsmith ту же функцию, что уже сделана в коде, прогнать на ней те же 13 тестов и сделать скрины.
 Код логики уже готов: его нужно один раз вставить (шаг 4). Всё остальное делается мышкой.
 
 **Засеки время по этапам** (это требование задания). Просто запиши время начала и конца каждого этапа:
@@ -66,22 +66,23 @@ subtitle: "Калькулятор оценки КБТУ, low-code версия. 
 
 # Шаг 7. Тесты (этап D)
 
-В режиме Preview введи каждую строку, нажми Calculate и сравни текст. **Сделай скрин хотя бы для TC01, TC03, TC05, TC07, TC08, TC10** (лучше для всех). Пустая ячейка = поле оставить пустым.
+В режиме Preview введи каждую строку, нажми Calculate и сравни текст. **Сделай скрин хотя бы для TC01, TC03, TC05, TC06, TC09, TC11** (лучше для всех). Пустая ячейка = поле оставить пустым.
 
 | ID | Att 1 | Att 2 | Final | Target | Ожидаемый текст |
 |---|---|---|---|---|---|
 | TC01 | 25 | 25 | 35 | B | Total 85 / 100: B+ (GPA 3.33). |
-| TC02 | 15 | 15 | 40 | B | Total 70 / 100: C+ (GPA 2.33). |
-| TC03 | 15 | 14.5 | 40 | B | Not admitted to the final: attestations 29.5 / 60, at least 30 needed. |
-| TC04 | 30 | 30 | 20 | B | Total 80 / 100: B (GPA 3.00). |
-| TC05 | 30 | 30 | 19.5 | B | F: the final is below 20 / 40 (total 79.5). |
-| TC06 | 30 | 24.9 | 40 | B | Total 94.9 / 100: A- (GPA 3.67). |
-| TC07 | 25 | 25 | | B | You need at least 30 / 40 on the final for B. |
-| TC08 | 25 | 25 | | A | A is not possible any more. Best possible with 40 / 40: A-. |
-| TC09 | 30 | 30 | | D | You need at least 20 / 40 on the final for D. |
-| TC10 | 31 | abc | | B | ERRORS: Attestation 1 must be from 0 to 30. \| Attestation 2 must be a number like 25 or 25.5. |
-| TC11 | | 20 | 41 | B | ERRORS: Attestation 1 is required. \| Final exam must be from 0 to 40. |
-| TC12 | 25,1 | 25.2 | 30 | B | Total 80.3 / 100: B (GPA 3.00). |
+| TC02 | 15 | 14.5 | 40 | B | Total 69.5 / 100: C (GPA 2.00). |
+| TC03 | 15 | 14.4 | 40 | B | Not admitted to the final: attestations 29.4 / 60, at least 29.5 needed. |
+| TC04 | 30 | 30 | 19.5 | B | Total 79.5 / 100: B- (GPA 2.67). |
+| TC05 | 30 | 30 | 19.4 | B | FX: the final is below 19.5 / 40, retake the final (total 79.4). |
+| TC06 | 30 | 30 | 9.4 | B | F: the final is below 9.5 / 40 (total 69.4). |
+| TC07 | 30 | 24.9 | 40 | B | Total 94.9 / 100: A- (GPA 3.67). |
+| TC08 | 25 | 25 |  | B | You need at least 30 / 40 on the final for B. |
+| TC09 | 25 | 25 |  | A | A is not possible any more. Best possible with 40 / 40: A-. |
+| TC10 | 30 | 30 |  | D | You need at least 19.5 / 40 on the final for D. |
+| TC11 | 31 | abc |  | B | ERRORS: Attestation 1 must be from 0 to 30. \| Attestation 2 must be a number like 25 or 25.5. |
+| TC12 |  | 20 | 41 | B | ERRORS: Attestation 1 is required. \| Final exam must be from 0 to 40. |
+| TC13 | 25,1 | 25.2 | 30 | B | Total 80.3 / 100: B (GPA 3.00). |
 
 Ещё проверь **повторные нажатия**: нажми Calculate два раза подряд (текст тот же), потом поменяй одно число (текст обновился).
 
