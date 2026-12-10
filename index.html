@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>KBTU Grade Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>KBTU Grade Calculator</h1>
+    <p class="sub">Attestation 1 and 2 (max 30 each) + final exam (max 40). Leave the final empty to see what you need.</p>
+    <noscript><p><strong>This calculator needs JavaScript.</strong></p></noscript>
+    <form id="form" novalidate>
+      <div class="row">
+        <div>
+          <label for="att1">Attestation 1 <span class="hint">(0-30)</span></label>
+          <input id="att1" name="att1" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-att1" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="att2">Attestation 2 <span class="hint">(0-30)</span></label>
+          <input id="att2" name="att2" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-att2" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="final">Final exam <span class="hint">(0-40, optional)</span></label>
+          <input id="final" name="final" inputmode="decimal" autocomplete="off" maxlength="5">
+          <div class="err" id="err-final" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="target">Target grade <span class="hint">(if no final yet)</span></label>
+          <select id="target" name="target"></select>
+          <div class="err" id="err-target" aria-live="polite"></div>
+        </div>
+      </div>
+      <button type="submit" disabled>Calculate</button>
+    </form>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+    <footer>Rules: admission needs 29.5 of 60 in attestations; a final below 9.5 of 40 is F (retake in the summer term), from 9.5 to below 19.5 is FX (final exam re-sit).
+      Scale (lowest total): <span id="scale"></span>. Check your course syllabus.
+      Nothing is saved or sent anywhere.</footer>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

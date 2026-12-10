@@ -1,0 +1,26 @@
+rules:
+  - id: dom-xss-sink
+    languages: [javascript]
+    severity: ERROR
+    message: HTML sink can run injected script (XSS). Use textContent instead.
+    pattern-either:
+      - pattern: $X.innerHTML = $Y
+      - pattern: $X.outerHTML = $Y
+      - pattern: $X.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+  - id: code-eval
+    languages: [javascript]
+    severity: ERROR
+    message: Dynamic code execution.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: setTimeout("...", ...)
+  - id: storage-or-network
+    languages: [javascript]
+    severity: INFO
+    message: Data leaves the page or is stored (check privacy).
+    pattern-either:
+      - pattern: localStorage.$M(...)
+      - pattern: fetch(...)
+      - pattern: new XMLHttpRequest()

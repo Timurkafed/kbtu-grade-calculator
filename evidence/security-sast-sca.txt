@@ -1,0 +1,16 @@
+# Security checks for the code-based version (2026-12-10 23:04)
+
+## SAST: semgrep 1.99.0 with local rules (security/semgrep-rules.yml; registry rules blocked by the sandbox network)
+$ semgrep --config security/semgrep-rules.yml --metrics=off src index.html
+exit code: 0
+
+## SAST self-check: the same rules on the A04 baseline, which has a known innerHTML line
+   ❯❯❱ security.dom-xss-sink
+           49┆ list.innerHTML = '';
+
+## SCA: npm audit (dev dependencies only; the page itself loads no packages)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Runtime dependencies of the page: 0 (only devDependencies: vitest, jsdom for tests)
