@@ -282,6 +282,6 @@ Next I would fix the Appsmith storage and add an accessibility check with a scre
 | # | Tool, date | Prompt (summary) | Output used | Problems | Decision | Verification |
 |---|---|---|---|---|---|---|
 | 1 | Claude Opus 5.5, separate read-only session, 10 Dec 2026 | Review correctness, security, maintainability, tests, failure handling; 5-8 findings with evidence | F1-F7 | none wrong; guesses were marked | 6 fixed, 1 note kept | 5 tests failed first, now pass; mutation check |
-| main | Claude Opus 5.5 in claude.ai | write the modules, tests, Appsmith JS object and instructions, security checks | code, tests, `appsmith/` | jsdom file path error in tests; npm audit found old Vitest | fixed path; upgraded Vitest | 39 / 39; audit 0 |
+| main | Claude Opus 5.5 in claude.ai | write the modules, tests, Appsmith JS object and instructions, security checks | code, tests, `appsmith/` | jsdom file path error in tests; npm audit found old Vitest | fixed path; upgraded Vitest | 43 / 43; audit 0 |
 
 Full prompt and answer: `docs/ai/` and **AI_Evidence_A06_Fedorov_Timur.pdf**.
