@@ -31,7 +31,7 @@ export default {
     if (errors.length) return "ERRORS: " + errors.join(" | ");
     target = tgt;
     const adm = this.r1(att1 + att2);
-    if (adm < 29.5) return "F (summer term): not admitted to the final, attestations " + adm + " / 60, at least 29.5 needed.";
+    if (adm < 29.5) return "F, retake (summer term): not admitted to the final, attestations " + adm + " / 60, at least 29.5 needed.";
     if (final === null) {
       const min = this.SCALE.find(s => s[0] === target)[1];
       const need = this.r1(Math.max(19.5, min - adm));
@@ -39,8 +39,8 @@ export default {
       return "You need at least " + need + " / 40 on the final for " + target + ".";
     }
     const total = this.r1(adm + final);
-    if (final < 9.5) return "F (summer term): the final is below 9.5 / 40 (total " + total + ").";
-    if (final < 19.5) return "FX: the final is below 19.5 / 40, retake the final (total " + total + ").";
+    if (final < 9.5) return "F, retake (summer term): the final is below 9.5 / 40 (total " + total + ").";
+    if (final < 19.5) return "FX, final exam re-sit: the final is below 19.5 / 40 (total " + total + ").";
     const s = this.letter(total);
     return "Total " + total + " / 100: " + s[0] + " (GPA " + s[2].toFixed(2) + ").";
   },

@@ -15,8 +15,8 @@ export function letterFor(total) {
  *   {status:'NOT_ADMITTED', admission}
  *   {status:'NEED', admission, target, need}            final not entered yet: minimum final score for the target
  *   {status:'IMPOSSIBLE', admission, target, best}      target cannot be reached even with 40 on the final
- *   {status:'FAILED_FINAL', admission, final, total}    final below 9.5 -> F (the course is retaken in the summer term)
- *   {status:'FX_RETAKE', admission, final, total}       final from 9.5 to below 19.5 -> FX, the final can be retaken
+ *   {status:'FAILED_FINAL', admission, final, total}    final below 9.5 -> F (retake: the course again in the summer term)
+ *   {status:'FX_RESIT', admission, final, total}       final from 9.5 to below 19.5 -> FX (final exam re-sit only)
  *   {status:'RESULT', admission, final, total, letter, gpa}
  */
 export function calculate(v) {
@@ -34,7 +34,7 @@ export function calculate(v) {
 
   const total = round1(admission + v.final);
   if (v.final < FINAL_F) return { status: 'FAILED_FINAL', admission, final: v.final, total };
-  if (v.final < FINAL_MIN) return { status: 'FX_RETAKE', admission, final: v.final, total };
+  if (v.final < FINAL_MIN) return { status: 'FX_RESIT', admission, final: v.final, total };
   const s = letterFor(total);
   return { status: 'RESULT', admission, final: v.final, total, letter: s.letter, gpa: s.gpa };
 }

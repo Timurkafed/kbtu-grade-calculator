@@ -24,7 +24,7 @@ describe('F2: need-mode boundaries (kill the surviving mutants)', () => {
     expect(out({ att1: '25,1', att2: '25.2', final: '', target: 'B' })).toBe('You need at least 29.7 / 40 on the final for B.');
   });
   it('not admitted is checked in need mode too; impossible case reports the best letter', () => {
-    expect(out({ att1: '15', att2: '14.4', final: '', target: 'B' })).toMatch(/^F \(summer term\): not admitted/);
+    expect(out({ att1: '15', att2: '14.4', final: '', target: 'B' })).toMatch(/^F, retake \(summer term\): not admitted/);
     expect(out({ att1: '25', att2: '24.9', final: '', target: 'A-' })).toBe('A- is not possible any more. Best possible with 40 / 40: B+.');
   });
 });
@@ -75,7 +75,7 @@ describe('F1, F5, F7: UI failure handling and page hardening', () => {
 
 describe('Rule change from the owner (10 Dec): admission 29.5, F below 9.5, FX below 19.5', () => {
   it('final exactly 9.5 is FX, not F', () => {
-    expect(out({ att1: '30', att2: '30', final: '9.5', target: 'B' })).toBe('FX: the final is below 19.5 / 40, retake the final (total 69.5).');
+    expect(out({ att1: '30', att2: '30', final: '9.5', target: 'B' })).toBe('FX, final exam re-sit: the final is below 19.5 / 40 (total 69.5).');
   });
   it('attestations exactly 29.5 are admitted', () => {
     expect(out({ att1: '15', att2: '14.5', final: '', target: 'D' })).toBe('You need at least 20.5 / 40 on the final for D.');

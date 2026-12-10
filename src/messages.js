@@ -17,15 +17,15 @@ export function errorText({ field, code }) {
 export function resultText(r) {
   switch (r.status) {
     case 'NOT_ADMITTED':
-      return `F (summer term): not admitted to the final, attestations ${r.admission} / ${ATT_MAX}, at least ${ADMISSION_MIN} needed.`;
+      return `F, retake (summer term): not admitted to the final, attestations ${r.admission} / ${ATT_MAX}, at least ${ADMISSION_MIN} needed.`;
     case 'NEED':
       return `You need at least ${r.need} / ${MAX.final} on the final for ${r.target}.`;
     case 'IMPOSSIBLE':
       return `${r.target} is not possible any more. Best possible with ${MAX.final} / ${MAX.final}: ${r.best}.`;
     case 'FAILED_FINAL':
-      return `F (summer term): the final is below ${FINAL_F} / ${MAX.final} (total ${r.total}).`;
-    case 'FX_RETAKE':
-      return `FX: the final is below ${FINAL_MIN} / ${MAX.final}, retake the final (total ${r.total}).`;
+      return `F, retake (summer term): the final is below ${FINAL_F} / ${MAX.final} (total ${r.total}).`;
+    case 'FX_RESIT':
+      return `FX, final exam re-sit: the final is below ${FINAL_MIN} / ${MAX.final} (total ${r.total}).`;
     case 'RESULT':
       return `Total ${r.total} / ${TOTAL_MAX}: ${r.letter} (GPA ${r.gpa.toFixed(2)}).`;
     default:

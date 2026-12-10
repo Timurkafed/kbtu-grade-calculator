@@ -1,8 +1,8 @@
 // KBTU grading rules (from KBTU documents; check your syllabus). Data only, no logic.
 export const MAX = { att1: 30, att2: 30, final: 40 };
 export const ADMISSION_MIN = 29.5; // attestation 1 + 2 must be at least 29.5 of 60 to sit the final
-export const FINAL_MIN = 19.5;     // final below 19.5 of 40: FX (the final can be retaken)
-export const FINAL_F = 9.5;        // final below 9.5 of 40: F
+export const FINAL_MIN = 19.5;     // final below 19.5 of 40: FX (final exam re-sit)
+export const FINAL_F = 9.5;        // final below 9.5 of 40: F (retake in the summer term)
 
 // Lowest total for each letter, best first. GPA points use the usual Kazakhstan 4.0 scale.
 export const SCALE = [
