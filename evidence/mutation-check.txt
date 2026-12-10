@@ -1,14 +1,16 @@
-# Mutation check (one bug at a time, tests rerun, code restored)
+# Mutation check (one bug at a time, tests rerun, code restored). Rules: admission 29.5, F below 9.5, FX below 19.5
 M1 need > 40 changed to >= 40 (survived before review):  
-Tests  1 failed | 38 passed (39)
+Tests  1 failed | 42 passed (43)
 M2 round1 removed from need (survived before review):    
-Tests  1 failed | 38 passed (39)
-M3 admission >= 30 changed to > 30:                      
-Tests  2 failed | 37 passed (39)
-M4 final < 20 changed to <= 20:                          
-Tests  2 failed | 37 passed (39)
-M5 letter rounding up (Math.round on total):             
-Tests  4 failed | 35 passed (39)
-M6 range check removed in validation:                    
-Tests  5 failed | 34 passed (39)
-restored:                                                Tests  39 passed (39)
+Tests  1 failed | 42 passed (43)
+M3 admission >= 29.5 changed to > 29.5:                  
+Tests  3 failed | 40 passed (43)
+M4 FX limit: final < 19.5 changed to <= 19.5:            
+Tests  2 failed | 41 passed (43)
+M5 F limit: final < 9.5 changed to <= 9.5:               
+Tests  1 failed | 42 passed (43)
+M6 letter rounding up (Math.round on total):             
+Tests  8 failed | 35 passed (43)
+M7 range check removed in validation:                    
+Tests  5 failed | 38 passed (43)
+restored:                                                Tests  43 passed (43)

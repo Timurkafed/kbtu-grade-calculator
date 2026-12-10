@@ -1,51 +1,55 @@
 
  RUN  v5.1.2 /home/claude/a06
 
- ✓ tests/ui.test.js > UI: common suite on the real page > TC01 normal 19ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC02 boundary 5ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC03 boundary 5ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC04 boundary 7ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC05 boundary 11ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC06 boundary 3ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC07 need mode 3ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC01 normal 22ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC02 boundary 10ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC03 boundary 6ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC04 boundary 5ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC05 boundary 10ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC06 boundary 4ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC07 boundary 4ms
  ✓ tests/ui.test.js > UI: common suite on the real page > TC08 need mode 3ms
  ✓ tests/ui.test.js > UI: common suite on the real page > TC09 need mode 4ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC10 invalid input 6ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC11 invalid input 4ms
- ✓ tests/ui.test.js > UI: common suite on the real page > TC12 decimals 2ms
- ✓ tests/ui.test.js > UI: repeated operations and error feedback > repeated clicks give the same result; changing a value updates it; errors are cleared after a fix 6ms
- ✓ tests/ui.test.js > UI: repeated operations and error feedback > HTML typed into a field is shown as text, never run 2ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC10 need mode 4ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC11 invalid input 3ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC12 invalid input 3ms
+ ✓ tests/ui.test.js > UI: common suite on the real page > TC13 decimals 3ms
+ ✓ tests/ui.test.js > UI: repeated operations and error feedback > repeated clicks give the same result; changing a value updates it; errors are cleared after a fix 4ms
+ ✓ tests/ui.test.js > UI: repeated operations and error feedback > HTML typed into a field is shown as text, never run 3ms
  ✓ tests/review.test.js > F2: need-mode boundaries (kill the surviving mutants) > needs exactly 40 -> still possible 2ms
  ✓ tests/review.test.js > F2: need-mode boundaries (kill the surviving mutants) > decimal need is rounded to one decimal 0ms
  ✓ tests/review.test.js > F2: need-mode boundaries (kill the surviving mutants) > not admitted is checked in need mode too; impossible case reports the best letter 0ms
  ✓ tests/review.test.js > F3: empty or unknown target is an error, not a silent "D" > empty target with an empty final asks for a target 0ms
  ✓ tests/review.test.js > F3: empty or unknown target is an error, not a silent "D" > unknown target is rejected 0ms
  ✓ tests/review.test.js > F4: negative numbers are an out-of-range error > -1 says "from 0 to 30" 0ms
- ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F1: if the calculation throws, the old result is replaced by an error message 22ms
- ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F5: the button is disabled in HTML and enabled by the script; there is a <noscript> note 7ms
- ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F7: CSP blocks form posting, <base> changes and plugins 5ms
- ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F7: no HTML sinks anywhere in src/ 8ms
+ ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F1: if the calculation throws, the old result is replaced by an error message 19ms
+ ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F5: the button is disabled in HTML and enabled by the script; there is a <noscript> note 6ms
+ ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F7: CSP blocks form posting, <base> changes and plugins 4ms
+ ✓ tests/review.test.js > F1, F5, F7: UI failure handling and page hardening > F7: no HTML sinks anywhere in src/ 4ms
+ ✓ tests/review.test.js > Rule change from the owner (10 Dec): admission 29.5, F below 9.5, FX below 19.5 > final exactly 9.5 is FX, not F 0ms
+ ✓ tests/review.test.js > Rule change from the owner (10 Dec): admission 29.5, F below 9.5, FX below 19.5 > attestations exactly 29.5 are admitted 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC01 normal 2ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC02 boundary 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC03 boundary 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC04 boundary 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC05 boundary 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC06 boundary 0ms
- ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC07 need mode 0ms
+ ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC07 boundary 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC08 need mode 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC09 need mode 0ms
- ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC10 invalid input 0ms
+ ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC10 need mode 0ms
  ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC11 invalid input 0ms
- ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC12 decimals 0ms
+ ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC12 invalid input 0ms
+ ✓ tests/core.test.js > Common suite (same cases as the Appsmith version) > TC13 decimals 0ms
  ✓ tests/core.test.js > Extra unit checks > letter boundaries: 95 is A, 89.9 is B+, 49.9 is F 0ms
  ✓ tests/core.test.js > Extra unit checks > sums are rounded to one decimal 0ms
  ✓ tests/core.test.js > Extra unit checks > validate does not change its input object 0ms
 
  Test Files  3 passed (3)
-      Tests  39 passed (39)
-   Start at  23:08:07
-   Duration  1.04s (environment 71%, tests 18%, import 5%, transform 3%, worker 1%)
+      Tests  43 passed (43)
+   Start at  23:42:44
+   Duration  1.26s (environment 78%, tests 15%, import 4%, transform 3%, worker 1%)
 
-    Isolate  3 workers spawned · ~262ms startup each (spawn + environment, per file)
-             at least ~524ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  3 workers spawned · ~343ms startup each (spawn + environment, per file)
+             at least ~686ms faster with isolate: false — reuses workers across files instead of one per file
 
